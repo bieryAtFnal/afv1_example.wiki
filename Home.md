@@ -37,6 +37,7 @@ Draft, Draft, Draft
 * Mention the Style Guide
 * Custom Exceptions/ERS Issues
 * Logging and Tracing
+  * describe how to view the two types of messages; include references for additional information on ERS and TRACE
   * describe how I used the method entry/exit TRACE messages to understand the program flow
   * describe how I used the do_work TRACE messages to debug my initial mistake in the process configuration file
 * Mention the additional example(s) in the appfwk repo
