@@ -42,3 +42,11 @@ Draft, Draft, Draft
   * describe how I used the do_work TRACE messages to debug my initial mistake in the process configuration file
 * Mention the additional example(s) in the appfwk repo
 
+
+Images to include for the example (I definitely need to fix the size!)
+
+
+[[https://github.com/bieryAtFnal/afv1_example/blob/master/AAA.jpg]]
+
+[[https://github.com/bieryAtFnal/afv1_example/blob/master/BBB.jpg]]
+
