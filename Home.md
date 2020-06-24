@@ -25,6 +25,11 @@ Draft, Draft, Draft
     * [an aside, say 2-4 sentences about DAQModules and Queues]
 * and/or
 * clone the example package and run its example
+  * say a few sentences that describe what is in the example package
+  * describe what is printed out when one runs the sample process in the example package
 
-Logging and Tracing
+### Some Additional Details
+
+* Custom Exceptions/ERS Issues
+* Logging and Tracing
 
