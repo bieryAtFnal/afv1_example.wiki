@@ -1,24 +1,21 @@
-Welcome to the afv1_example wiki!
-
 23-Jun-2020, KAB:  Draft of App Fwk v1 user example introduction
-
-Draft, Draft, Draft
 
 ### Introduction
 
-This page is intended to be a step-by-step guide to creating a software area in which you create software *modules* that run within Version 1 of the DUNE DAQ software framework (App Fwk v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. The software area that you create can, and likely will, be converted into a Github repository and a self-contained software package, once you feel that it has reached the sufficient level of maturity, but we won't talk about that until later.
+This page is intended to be a step-by-step guide to creating a software area in which you create software *modules* that run within Version 1 of the DUNE DAQ software application framework (App Fwk v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. The software area that you create can, and likely will, be converted into a Github repository and a self-contained software package, once you feel that it has reached the sufficient level of maturity, but we won't talk much about that until later.
 
-If you are impatient to get started, you can jump to the [Step-by-step Instructions](https://github.com/bieryAtFnal/afv1_example/wiki#step-by-step-instructions) now.  New users should probably continue reading this introduction, though, to learn a little background information.
+If you are impatient to get started, you can jump to the [Step-by-step Instructions](https://github.com/bieryAtFnal/afv1_example/wiki#step-by-step-instructions) now.  New users should probably continue reading this introduction, though, to learn some background information.
 
 This page draws from, and references, several other Wiki pages in the *appfwk* repository.  Links to these pages are listed in the text in the relevant places, and they are a good source of additional information for interested readers.
 
-This page assumes a basic understanding of how processes are constructed within version 1 of the Application Framework.  For reference, see <here>.  As a refresher,
+This page assumes a basic understanding of how processes are constructed within App Fwk v1.  For reference, see <here>.  As a refresher,
 * a *DAQProcess* contains one or more *DAQModules*
-* when multiple *DAQModules* are present within a *DAQProcess*, they can communicate with each other via *Queues*
-* there are two classes that wrap *Queues* to provide the ability to push data onto the queue (*DAQSink*) or pull data from a queue (*DAQSource*). <add a little more here>
+* when multiple *DAQModules* are present within a *DAQProcess*, they communicate with each other via *Queues*
+* there are two classes that wrap *Queues* to provide the ability to push data onto the queue (*DAQSink*) or pull data from a queue (*DAQSource*). An individual *DAQModule* will only access one side of each *Queue*.  If the module pushes data onto the queue, it will use an instance of the *DAQSink* class (which wraps the desired *Queue*), and if the module pops data from the queue, it will use an instance of the *DAQSource* class.
 * the *DAQModules* that run within a given process (and the *Queues* between them) are specified in a JSON *process configuration* file.  Examples of such files will be described below.
+* talk about the QueueRegistry?
 * at this point in time, we expect that most users will be developing *DAQModules* and simply using existing *Queues* from the App Fwk.  
-* at the moment, there aren't any centrally-provided libraries or tools or recommendations for inter-process communication.  We expect to address this topic soon, but for now, developers can either focus on single-process examples, or use other software for inter-process communication.  These instructions focus on single-process examples.
+* at the moment, there aren't any centrally-provided libraries, tools, or recommendations for inter-process communication.  We expect to address this topic soon, but for now, developers can either focus on single-process examples, or use other software for inter-process communication.  The instructions on this page focus on single-process examples.
 
 ### Step-by-step Instructions
 
