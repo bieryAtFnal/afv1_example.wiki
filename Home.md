@@ -8,14 +8,26 @@ Draft, Draft, Draft
 
 ### Cookbook Steps
 
-(need to switch tenses)
+* Choose a computer/cluster to work on that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` (details [here](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas))
+  * that CVMFS area is where several necessary dependent software packages are stored, for now
+  * I've used lxplus.cern.ch for my work so far
+* Log into that computer/cluster, create a fresh directory to work in, and `cd` into that directory
+* Run the following three commands (these were copied from the [Compiling and Running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) guide)
+  * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
+  * `chmod +x quick-start.sh`
+  * `./quick-start.sh`
+* Build the core packages that *quick-start* installed in your working directory by running 'xyz'
+* At this point, the example applications from the core *appfwk* repository are available for you to try.  You can do that using the instructions later on this page.  [add link]
 
-* Created a new directory on lxplus.cern.ch (since it has access to necessary UPS products in CVMFS)
-  * you could of course work on a different computer; the necessary CVMFS product area is /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products; more details [here](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) )
-* 'cd'-ed into that directory and ran the following three commands (which were taken from the [Compiling and Running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) page)
-  * curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
-  * chmod +x quick-start.sh
-  * ./quick-start.sh
+At this point, you could check out the example DAQModule package, build it, and run the the example application, or you could start creating your own package.  These instructions will walk you through doing both.
+
+<details><summary>Reminders about the elements of a DAQ process</summary>
+
+blah blah
+
+</details>
+
+
 
 * create your own directory and populate it
   * the basic elements of what you need to create are the following:
