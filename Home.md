@@ -26,12 +26,18 @@ Draft, Draft, Draft
 * and/or
 * clone the example package and run its example
   * say a few sentences that describe what is in the example package
+  * describe the commands/transitions that are supported in the example
   * describe what is printed out when one runs the sample process in the example package
+  * refer to whatever documentation exists on ThreadHelper
+  * refer to the existing DAQModule description pages
+  * describe the choices made in the example modules regarding how to handle queue push/pop timeouts
 
 ### Some Additional Details
 
 * Mention the Style Guide
 * Custom Exceptions/ERS Issues
 * Logging and Tracing
+  * describe how I used the method entry/exit TRACE messages to understand the program flow
+  * describe how I used the do_work TRACE messages to debug my initial mistake in the process configuration file
 * Mention the additional example(s) in the appfwk repo
 
