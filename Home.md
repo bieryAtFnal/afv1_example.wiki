@@ -6,12 +6,24 @@ Draft, Draft, Draft
 
 ### Introduction
 
-### Cookbook Steps
+This page is intended to be a step-by-step guide to creating a software area in which you can create software *modules* that run within Version 1 of the DUNE DAQ software framework (App Fwk v1). These modules are often generically called _DAQModules_ since that is the C++ base class that they inherit from. The software area that you create can, and likely will, be converted into a Github repository and a self-contained software package, once you feel that it has reached the sufficient level of maturity.  
+
+This page draws from, and references, several other Wiki pages in the *appfwk* repository.  (add references)
+
+Also, this page assumes a basic understanding of how processes are constructed within the App Fwk v1.  For reference, see <here>.  As a refresher,
+* a *DAQProcess* contains one or more *DAQModules*
+* when multiple *DAQModules* are present within a *DAQProcess*, they can communicate with each other via *Queues*
+* there are two classes that wrap *Queues* to provide the ability to push data onto the queue (*DAQSink*) or pull data from a queue (*DAQSource*). <add a little more here>
+* the *DAQModules* that run within a given process (and the *Queues* between them) are specified in a JSON *process configuration* file.  Examples of such files will be described below.
+* at this point in time, we expect that most users will be developing *DAQModules* and simply using existing *Queues* from the App Fwk.  
+* at the moment, there aren't any centrally-provided libraries or tools or recommendations for inter-process communication.  We expect to address this topic soon, but for now, developers can either focus on single-process examples, or use other software for inter-process communication.  These instructions focus on single-process examples.
+
+### Step-by-step Instructions
 
 Here are the suggested steps for setting up a work area, in which you can create your new package:
 
 * Choose a computer/cluster to work on that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` (details [here](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas))
-  * that CVMFS area is where several necessary dependent software packages are stored, for now
+  * this CVMFS area is where several necessary dependent software packages are stored, for now
   * I've used lxplus.cern.ch for my work so far
 * Log into that computer/cluster, create a fresh directory to work in, and `cd` into that directory (I'll call this your `WORK_DIR`.)
 * Run the following three commands (these were copied from the [Compiling and Running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) guide)
