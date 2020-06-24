@@ -2,9 +2,9 @@
 
 ### Introduction
 
-This page is intended to be a step-by-step guide to creating a software area in which you create software *modules* that run within Version 1 of the DUNE DAQ software application framework (App Fwk v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. The software area that you create can, and likely will, be converted into a Github repository and a self-contained software package, once you feel that it has reached the sufficient level of maturity, but we won't talk much about that until later.
+This page is intended to provide a step-by-step guide to creating a software area in which you create software *modules* that run within Version 1 of the DUNE DAQ software application framework (App Fwk v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. The software area that you create can, and likely will, be converted into a Github repository and a self-contained software package, once you feel that it has reached the sufficient level of maturity, but we won't talk much about that until later.
 
-If you are impatient to get started, you can jump to the [Step-by-step Instructions](https://github.com/bieryAtFnal/afv1_example/wiki#step-by-step-instructions) now.  New users should probably continue reading this introduction, though, to learn some background information.
+If you are impatient to get started, you can jump to the [Step-by-step Instructions](https://github.com/bieryAtFnal/afv1_example/wiki#step-by-step-instructions) now.  New users should probably continue reading this introduction, though, to learn a little background information.
 
 This page draws from, and references, several other Wiki pages in the *appfwk* repository.  Links to these pages are listed in the text in the relevant places, and they are a good source of additional information for interested readers.
 
@@ -21,15 +21,15 @@ This page assumes a basic understanding of how processes are constructed within 
 
 Here are the suggested steps for setting up a work area, in which you can create your new package:
 
-* Choose a computer/cluster to work on that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` (details [here](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas))
+* Choose a computer/cluster to work on that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` (more details on compiling and running code with the App Fwk are provided on the [Compiling and Running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) page)
   * this CVMFS area is where several necessary dependent software packages are stored, for now
   * I've used lxplus.cern.ch for my work so far
 * Log into that computer/cluster, create a fresh directory to work in, and `cd` into that directory (I'll call this your `WORK_DIR`.)
-* Run the following three commands (these were copied from the [Compiling and Running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) guide)
+* Run the following three commands (these were copied from the [Compiling and Running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) page)
   * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
   * `chmod +x quick-start.sh`
   * `./quick-start.sh`
-* Build the core packages that *quick-start* installed in your working directory by running './build_daq_software.sh'
+* Build the core packages that the `quick-start.sh` sript installed in your working directory by running `./build_daq_software.sh`
 * If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions later on this page for doing that. [add link]
 
 At this point, you could check out the example DAQModule package, build it, and run the the example application, or you could start creating your own package.  These instructions will walk you through doing both.
