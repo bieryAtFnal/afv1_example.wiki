@@ -6,7 +6,7 @@ Draft, Draft, Draft
 
 ### Introduction
 
-This page is intended to be a step-by-step guide to creating a software area in which you can create software *modules* that run within Version 1 of the DUNE DAQ software framework (App Fwk v1). These modules are often generically called _DAQModules_ since that is the C++ base class that they inherit from. The software area that you create can, and likely will, be converted into a Github repository and a self-contained software package, once you feel that it has reached the sufficient level of maturity.  
+This page is intended to be a step-by-step guide to creating a software area in which you create software *modules* that run within Version 1 of the DUNE DAQ software framework (App Fwk v1). These modules are often generically called _DAQModules_ since that is the C++ base class that they inherit from. The software area that you create can, and likely will, be converted into a Github repository and a self-contained software package, once you feel that it has reached the sufficient level of maturity.  
 
 This page draws from, and references, several other Wiki pages in the *appfwk* repository.  (add references)
 
