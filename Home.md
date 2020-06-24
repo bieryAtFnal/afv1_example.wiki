@@ -35,7 +35,6 @@ Here are the suggested steps for setting up a work area, in which you can create
 At this point, you could either check out the example DAQModule package, build it, and run the the example application, or you could start creating your own package.  These instructions will walk you through doing both.
 
 Here are the steps for adding the App Fwk Example package to your work area, building it, and running the example application:
-
 * `cd` into your work area directory (`WORK_DIR`), if you aren't there already
 * run `git clone https://github.com/bieryAtFnal/afv1_example.git`
 * edit the top-level CMakeLists.txt file (in `WORK_DIR`) and add the following line to the bottom of the file
