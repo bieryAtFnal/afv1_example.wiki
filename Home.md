@@ -32,24 +32,24 @@ Here are the suggested steps for setting up a work area, in which you can create
 * Build the core packages that the `quick-start.sh` sript installed in your working directory by running `./build_daq_software.sh`
 * If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions later on this page for doing that. [add link]
 
-At this point, you could check out the example DAQModule package, build it, and run the the example application, or you could start creating your own package.  These instructions will walk you through doing both.
+At this point, you could either check out the example DAQModule package, build it, and run the the example application, or you could start creating your own package.  These instructions will walk you through doing both.
 
-<details><summary>Reminders about the elements of a DAQ process</summary>
-
-blah blah
-
-</details>
-
-Here are the steps for adding the user example package to your work area, building it, and running the example application:
+Here are the steps for adding the App Fwk Example package to your work area, building it, and running the example application:
 
 * `cd` into your work area directory (`WORK_DIR`), if you aren't there already
-* run `git clone <url>`
+* run `git clone https://github.com/bieryAtFnal/afv1_example.git`
 * edit the top-level CMakeLists.txt file (in `WORK_DIR`) and add the following line to the bottom of the file
-  * `asldf`
+  * `add_subdirectory(afv1_example)`
 * (re)build the software in your work area
-  * `command`
+  * `build_daq_software.sh`
+* create a `setup_runtime_environment.sh` script in your `WORK_DIR` with the following contents:
+  * export PATH=/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/scripts:/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/apps:/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/test:$PATH
+export CET_PLUGIN_PATH=/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/src:/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/test${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
+export LD_LIBRARY_PATH=/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/src:/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/test${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
+* source the runtime setup script
+  * `source ./setup_runtime_environment.sh`
 * run the example application using the following command:
-  * `asldfjk`
+  * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/afv1_example/test/list_reversal_app.json`
 
 
 * create your own directory and populate it
