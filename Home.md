@@ -12,10 +12,10 @@ This page assumes a basic understanding of how processes are constructed within 
 * a *DAQProcess* contains one or more *DAQModules*
 * when multiple *DAQModules* are present within a *DAQProcess*, they communicate with each other via *Queues*
 * there are two classes that wrap *Queues* to provide the ability to push data onto the queue (*DAQSink*) or pull data from a queue (*DAQSource*). An individual *DAQModule* will only access one side of each *Queue*.  If the module pushes data onto the queue, it will use an instance of the *DAQSink* class (which wraps the desired *Queue*), and if the module pops data from the queue, it will use an instance of the *DAQSource* class.
-* the *DAQModules* that run within a given process (and the *Queues* between them) are specified in a JSON *process configuration* file.  Examples of such files will be described below.
-* talk about the QueueRegistry?
+* the *DAQModules* that run within a given process (and the *Queues* between them) are specified in a JSON *process configuration* file.  Examples of such files will be described below.  The creation of the *DAQModules* and *Queues* is handled by the App Fwk.
 * at this point in time, we expect that most users will be developing *DAQModules* and simply using existing *Queues* from the App Fwk.  
 * at the moment, there aren't any centrally-provided libraries, tools, or recommendations for inter-process communication.  We expect to address this topic soon, but for now, developers can either focus on single-process examples, or use other software for inter-process communication.  The instructions on this page focus on single-process examples.
+* please remember that there have been a number of compromises or simplifications in the functionality that is provided by App Fwk v1.  We have made a good faith attempt to provide a good start on the internal interfaces and layout of *DAQProcesses*, but things will definitely change over time, and we will be gathering feedback from everyone on ways that things might be improved.  (Of course, we already have a fairly good list based on the experience of creating v1.)
 
 ### Step-by-step Instructions
 
@@ -29,7 +29,7 @@ Here are the suggested steps for setting up a work area, in which you can create
   * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
   * `chmod +x quick-start.sh`
   * `./quick-start.sh`
-* Build the core packages that *quick-start* installed in your working directory by running 'xyz'
+* Build the core packages that *quick-start* installed in your working directory by running './build_daq_software.sh'
 * If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions later on this page for doing that. [add link]
 
 At this point, you could check out the example DAQModule package, build it, and run the the example application, or you could start creating your own package.  These instructions will walk you through doing both.
