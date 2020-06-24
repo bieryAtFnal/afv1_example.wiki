@@ -30,6 +30,8 @@ Draft, Draft, Draft
 
 ### Some Additional Details
 
+* Mention the Style Guide
 * Custom Exceptions/ERS Issues
 * Logging and Tracing
+* Mention the additional example(s) in the appfwk repo
 
