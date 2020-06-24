@@ -2,9 +2,29 @@ Welcome to the afv1_example wiki!
 
 23-Jun-2020, KAB:  Draft of App Fwk v1 user example introduction
 
-Introduction
+Draft, Draft, Draft
 
-Cookbook Steps
+### Introduction
+
+### Cookbook Steps
+
+(need to switch tenses)
+
+* Created a new directory on lxplus.cern.ch (since it has access to necessary UPS products in CVMFS)
+  * you could of course work on a different computer; the necessary CVMFS product area is /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products; more details [here](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) )
+* 'cd'-ed into that directory and ran the following three commands (which were taken from the [Compiling and Running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) page)
+  * curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
+  * chmod +x quick-start.sh
+  * ./quick-start.sh
+
+* create your own directory and populate it
+  * the basic elements of what you need to create are the following:
+    * a top-level CMakeLists.txt file
+    * the C++ header and source files for the "modules" that you want to create
+    * a JSON file that provides the process-level configuration 
+    * [an aside, say 2-4 sentences about DAQModules and Queues]
+* and/or
+* clone the example package and run its example
 
 Logging and Tracing
 
