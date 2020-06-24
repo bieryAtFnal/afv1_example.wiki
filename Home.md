@@ -8,16 +8,18 @@ Draft, Draft, Draft
 
 ### Cookbook Steps
 
+Here are the suggested steps for setting up a work area, in which you can create your new package:
+
 * Choose a computer/cluster to work on that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` (details [here](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas))
   * that CVMFS area is where several necessary dependent software packages are stored, for now
   * I've used lxplus.cern.ch for my work so far
-* Log into that computer/cluster, create a fresh directory to work in, and `cd` into that directory
+* Log into that computer/cluster, create a fresh directory to work in, and `cd` into that directory (I'll call this your `WORK_DIR`.)
 * Run the following three commands (these were copied from the [Compiling and Running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) guide)
   * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
   * `chmod +x quick-start.sh`
   * `./quick-start.sh`
 * Build the core packages that *quick-start* installed in your working directory by running 'xyz'
-* At this point, the example applications from the core *appfwk* repository are available for you to try.  You can do that using the instructions later on this page.  [add link]
+* If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions later on this page for doing that. [add link]
 
 At this point, you could check out the example DAQModule package, build it, and run the the example application, or you could start creating your own package.  These instructions will walk you through doing both.
 
@@ -27,6 +29,16 @@ blah blah
 
 </details>
 
+Here are the steps for adding the user example package to your work area, building it, and running the example application:
+
+* `cd` into your work area directory (`WORK_DIR`), if you aren't there already
+* run `git clone <url>`
+* edit the top-level CMakeLists.txt file (in `WORK_DIR`) and add the following line to the bottom of the file
+  * `asldf`
+* (re)build the software in your work area
+  * `command`
+* run the example application using the following command:
+  * `asldfjk`
 
 
 * create your own directory and populate it
