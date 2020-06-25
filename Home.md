@@ -61,8 +61,10 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
   * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/afv1_example/test/list_reversal_app.json`
 * once the program is running, and you see the "Enter a command" prompt, you can type in commands like the following:
   * `configure`
-    * This step pretends to set the values of configurable parameters like the number of integers in each randomly generated list
+    * This command pretends to set the values of configurable parameters like the number of integers in each randomly generated list
   * `start` 
+    * This command is passed to the three *DAQModules* in a well-specified order (specified in the JSON *process configuration* file).  First, the *validator* is started, then the *reverser*, then the *generator*.  Once the *generator* is started, it begins creating lists of integers and passing them to the other two *DAQModules*.
+    * On the console, you will see ERS LOG messages from each of the *DAQModules* saying that they started (so you can confirm that the start order is correct), and then you will see ERS DEBUG messages that tell you what each of the *DAQModules* are doing as they process the lists of integers.
   * `stop`
   * `unconfigure`
   * `quit`
