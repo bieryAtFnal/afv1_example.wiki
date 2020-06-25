@@ -51,8 +51,14 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
 * set up the runtime environment setup script by running `source ./setup_runtime_environment`
 * run the example application using the following command:
   * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/afv1_exampl/test/list_reversal_app.json`
+* once the program is running and you see the "Enter a command" prompt, you can type in commands like the following:
+  * `configure`
+  * `start`
+  * `stop`
+  * `unconfigure`
+  * `quit`
 
-
+Here are the commands to create your own software packageL
 * create your own directory and populate it
   * the basic elements of what you need to create are the following:
     * a top-level CMakeLists.txt file
