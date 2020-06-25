@@ -66,8 +66,13 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
     * This command is passed to the three *DAQModules* in a well-specified order (specified in the JSON *process configuration* file).  First, the *validator* is started, then the *reverser*, then the *generator*.  Once the *generator* is started, it begins creating lists of integers and passing them to the other two *DAQModules*.
     * On the console, you will see ERS LOG messages from each of the *DAQModules* saying that they started (so you can confirm that the start order is correct), and then you will see ERS DEBUG messages that tell you what each of the *DAQModules* are doing as they process the lists of integers.
   * `stop`
+    * This command stops the three *DAQModules*, in the reverse order that they were started (like the start order, the stop order is specified in the JSON *process config* file).  
+    * You will need to type this command into the console a little blindly, since the ERS DEBUG messages will be printing to the console as the program runs.
+    * After each of the three *DAQModules* have finished, they print an ERS INFO message to the console with a summary of what they accomplished.
   * `unconfigure`
+    * This command pretends to tear-down whatever configuration was established in the configure step.
   * `quit`
+    * This command exits the program.
 
 Here are the commands to create your own software packageL
 * create a new directory underneath `WORK_DIR` (we call this `YOUR_PKG_DIR`)
