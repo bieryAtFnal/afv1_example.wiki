@@ -43,11 +43,11 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
 * [if needed] set up the build environment for your work area by running `source ./setup_build_environment`
 * rebuild the software in your work area by running `./build_daq_software.sh`
 * create a `setup_runtime_environment.sh` script in your `WORK_DIR` with the following contents:
-  * export PATH=`pwd`/build/appfwk/scripts:`pwd`/build/appfwk/apps:`pwd`/build/appfwk/test:$PATH
-  * export CET_PLUGIN_PATH=`pwd`/build/appfwk/src:`pwd`/build/appfwk/test${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
-  * export LD_LIBRARY_PATH=`pwd`/build/appfwk/src:`pwd`/build/appfwk/test${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
-  * export CET_PLUGIN_PATH=`pwd`/build/afv1_example/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
-  * export LD_LIBRARY_PATH=`pwd`/build/afv1_example/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
+  * export PATH=\`pwd\`/build/appfwk/scripts:\`pwd\`/build/appfwk/apps:\`pwd\`/build/appfwk/test:$PATH
+  * export CET_PLUGIN_PATH=\`pwd\`/build/appfwk/src:\`pwd\`/build/appfwk/test${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
+  * export LD_LIBRARY_PATH=\`pwd\`/build/appfwk/src:\`pwd\`/build/appfwk/test${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
+  * export CET_PLUGIN_PATH=\`pwd\`/build/afv1_example/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
+  * export LD_LIBRARY_PATH=\`pwd\`/build/afv1_example/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
 * set up the runtime environment setup script by running `source ./setup_runtime_environment`
 * run the example application using the following command:
   * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/afv1_example/test/list_reversal_app.json`
