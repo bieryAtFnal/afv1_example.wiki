@@ -52,9 +52,6 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
 * create a `setup_runtime_environment` script in your `WORK_DIR` with the following contents:
   * source ./setup_build_environment
   * source build/appfwk/scripts/setupForRunning.sh
-  * export PATH=\`pwd\`/build/appfwk/scripts:\`pwd\`/build/appfwk/apps:\`pwd\`/build/appfwk/test:$PATH
-  * export CET_PLUGIN_PATH=\`pwd\`/build/appfwk/src:\`pwd\`/build/appfwk/test${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
-  * export LD_LIBRARY_PATH=\`pwd\`/build/appfwk/src:\`pwd\`/build/appfwk/test${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
   * export CET_PLUGIN_PATH=\`pwd\`/build/afv1_example/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
   * export LD_LIBRARY_PATH=\`pwd\`/build/afv1_example/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
 * set up the runtime environment setup script by running `source ./setup_runtime_environment
