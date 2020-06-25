@@ -38,7 +38,7 @@ At this point, you could either check out the example DAQModule package, build i
 Here are the steps for adding the App Fwk Example package to your work area, building it, and running the example application:
 * `cd` into your work area directory (`WORK_DIR`), if you aren't there already
 * run `git clone https://github.com/bieryAtFnal/afv1_example.git`
-* edit the top-level CMakeLists.txt file (in `WORK_DIR`) and add the following line to the bottom of the file
+* add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
   * `add_subdirectory(afv1_example)`
 * [if needed] set up the build environment for your work area by running `source ./setup_build_environment`
 * rebuild the software in your work area by running `./build_daq_software.sh`
@@ -65,6 +65,8 @@ Here are the commands to create your own software packageL
   * if you know the names of the *DAQModules* that you are going to create, change the `add_library` calls appropriately
 * create a `src` directory underneath `YOUR_PKG_DIR`
   * copy one of the *DAQModules* from the example package into the `src` directory and modify it as you want
+* add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
+  * `add_subdirectory(YOUR_PKG_DIR)`
 * etc...
 
 ### Some Additional Details
