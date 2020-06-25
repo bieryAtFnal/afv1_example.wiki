@@ -4,9 +4,14 @@
 
 This page is intended to provide a step-by-step guide to setting up a work area in which you create software *modules* that run within Version 1 of the DUNE DAQ software application framework (App Fwk v1). These modules are often called _DAQModules_ since that is the C++ base class that they inherit from. The software area that you create can, and likely will, be converted into a Github repository and a self-contained software package, once you feel that it has reached the sufficient level of maturity, but we won't talk much about that until later.
 
-If you are impatient to get started, you can jump to the [Step-by-step Instructions](https://github.com/bieryAtFnal/afv1_example/wiki#step-by-step-instructions) now.  New users should probably continue reading this introduction, though, to learn a little background information.
+If you are impatient to get started, you can jump to the [Step-by-step Instructions](https://github.com/bieryAtFnal/afv1_example/wiki#step-by-step-instructions) now.  New users should probably continue reading this introduction, though, to learn a little bit of background information.
 
-This page draws from, and references, several other Wiki pages in the *appfwk* repository.  Links to these pages are listed in the text in the relevant places, and they are a good source of additional information for interested readers.
+This page draws from, and references, several other Wiki pages in the *appfwk* repository.  Links to these pages are listed in the text in the relevant places, and they are a good source of additional information for interested readers.  Here are some references:
+* [Compiling and running the App Fwk](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running)
+* [Creating a new package](https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package)
+* [How to write your DAQModule](https://github.com/DUNE-DAQ/appfwk/wiki/How-to-write-your-DAQModule)
+and last, but certainly not least
+* [The DUNE DAQ C++ Style Guide](https://github.com/DUNE-DAQ/styleguide/blob/develop/dune-daq-cppguide.md)
 
 This page assumes a basic understanding of how processes are constructed within App Fwk v1.  For reference, see <here>.  As a refresher,
 * a *DAQProcess* contains one or more *DAQModules*
