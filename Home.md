@@ -79,15 +79,21 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
     * This command exits the program.
 
 Here are the commands to create your own software packageL
-* create a new directory underneath `WORK_DIR` (we call this `YOUR_PKG_DIR`)
-* copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR`
+* create a new directory underneath `WORK_DIR` (we'll call this `YOUR_PKG_DIR`)
+* copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR` (you can fetch it from [here](https://github.com/DUNE-DAQ/listrev/blob/master/CMakeLists.txt))
   * edit this CMakeLists.txt file to change the name of the package to your package name
-  * if you know the names of the *DAQModules* that you are going to create, change the `add_library` calls appropriately
+  * (we'll do a couple more edits in a bit, but you can save and close this file now
 * create a `src` directory underneath `YOUR_PKG_DIR`
-  * copy one of the *DAQModules* from the example package into the `src` directory and modify it as you want
+  * copy one of the *DAQModules* from the example package into the `src` directory
+  * as an example, let's copy the RandomDataListGenerator *DAQModule* from the example package.  You can fetch the header and source files from [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.hpp) and [here](https://github.com/DUNE-DAQ/listrev/blob/master/src/RandomDataListGenerator.cpp).
+* edit `YOUR_PKG_DIR`/CMakeLists.txt to remove the ListReverser and ReversedListValidator add_library and target_link_libraries lines
 * add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
   * `add_subdirectory(YOUR_PKG_DIR)`
-* etc...
+* `cd` to `WORK_DIR`
+* [if not already done in the current shell] set up the build environment for your work area
+  * `source ./setup_build_environment`
+* rebuild the software in your work area by running
+  * `./build_daq_software.sh`
 
 ### Some Additional Details
 
