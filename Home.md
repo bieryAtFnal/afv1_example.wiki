@@ -96,9 +96,12 @@ Here are the commands to create your own software packageL
 * Mention the additional example(s) in the appfwk repo
 
 
-Images to include for the example (I definitely need to fix the size!)
+### Information about the *DAQModules* in the *listrev* example
+
+The idea behind the *listrev* example is to have one *DAQModule* that generates a list of random integers, another *DAQModule* that reverses a copy of the list, and a third *DAQModule* that compares copies of the original and reversed lists to validate that they are equivalent, modulo the reversal.
+
+This is shown in the following diagrams.  The first one provides a little description of what each of the *DAQModules* are doing, and the second one shows the names that are used to identify them in the *process configuration* JSON file. (This text continues after the images.)
 
 <img src="https://github.com/bieryAtFnal/afv1_example/blob/master/AAA.jpg" width="500" />
-
-[[https://github.com/bieryAtFnal/afv1_example/blob/master/BBB.jpg]]
+<img src="https://github.com/bieryAtFnal/afv1_example/blob/master/BBB.jpg" width="500" />
 
