@@ -34,6 +34,7 @@ Here are the suggested steps for setting up a work area, in which you can create
 * Build the core packages that the `quick-start.sh` sript installed in your working directory by running this command:
   * `./build_daq_software.sh`
   * please note that you'll likely see some messages like `nlohmann_json NOT FOUND!`.  This is not a cause for alarm.  The build process automatically downloads and builds the nlohmann::json package for you, after it notices that it wasn't found.
+  * there may also be a warning message about an unused variable in `ers/src/Issue.cxx`. Again, this is nothing to worry about.
 * If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions later on this page for doing that. [add link]
 
 At this point, you could either check out the example DAQModule package, build it, and run the the example application, or you could start creating your own package.  These instructions will walk you through doing both.
