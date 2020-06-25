@@ -46,9 +46,9 @@ At this point, you could either check out the example DAQModule package, build i
 Here are the steps for adding the App Fwk Example package to your work area, building it, and running the example application... (For information on the *DAQModules* that are contained in the example application and how they interact, please see *this section* later on this page.)
 * `cd` into your work area directory (`WORK_DIR`), if you aren't there already
 * run the following command to clone the example package:
-  * `git clone https://github.com/bieryAtFnal/afv1_example.git`
+  * `git clone https://github.com/DUNE-DAQ/listrev.git`
 * add the following line to the bottom of the top-level CMakeLists.txt file (in `WORK_DIR`)
-  * `add_subdirectory(afv1_example)`
+  * `add_subdirectory(listrev)`
 * [if not already done in the current shell] set up the build environment for your work area
   * `source ./setup_build_environment`
 * rebuild the software in your work area by running
@@ -56,13 +56,13 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
 * create a `setup_runtime_environment` script in your `WORK_DIR` with the following contents:
   * source ./setup_build_environment
   * source build/appfwk/scripts/setupForRunning.sh
-  * export CET_PLUGIN_PATH=\`pwd\`/build/afv1_example/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
-  * export LD_LIBRARY_PATH=\`pwd\`/build/afv1_example/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
+  * export CET_PLUGIN_PATH=\`pwd\`/build/listrev/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
+  * export LD_LIBRARY_PATH=\`pwd\`/build/listrev/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
 * set up the runtime environment setup script by running this command:
   * `source ./setup_runtime_environment`
   * please note that this needs to be done from `WORK_DIR` (yes, I know that this isn't ideal; I'm just trying to create something that works, for now)
 * run the example application using the following command:
-  * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/afv1_example/test/list_reversal_app.json`
+  * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/listrev/test/list_reversal_app.json`
 * once the program is running, and you see the "Enter a command" prompt, you can type in commands like the following:
   * `configure`
     * This command pretends to set the values of configurable parameters like the number of integers in each randomly generated list
