@@ -43,13 +43,14 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
 * [if needed] set up the build environment for your work area by running `source ./setup_build_environment`
 * rebuild the software in your work area by running `./build_daq_software.sh`
 * create a `setup_runtime_environment.sh` script in your `WORK_DIR` with the following contents:
-  * export PATH=/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/scripts:/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/apps:/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/test:$PATH
-export CET_PLUGIN_PATH=/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/src:/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/test${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
-export LD_LIBRARY_PATH=/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/src:/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/test${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
-* source the runtime setup script
-  * `source ./setup_runtime_environment.sh`
+  * export PATH=`pwd`/build/appfwk/scripts:`pwd`/build/appfwk/apps:`pwd`/build/appfwk/test:$PATH
+  * export CET_PLUGIN_PATH=`pwd`/build/appfwk/src:`pwd`/build/appfwk/test${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
+  * export LD_LIBRARY_PATH=`pwd`/build/appfwk/src:`pwd`/build/appfwk/test${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
+  * export CET_PLUGIN_PATH=`pwd`/build/afv1_example/src${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
+  * export LD_LIBRARY_PATH=`pwd`/build/afv1_example/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
+* set up the runtime environment setup script by running `source ./setup_runtime_environment`
 * run the example application using the following command:
-  * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/afv1_example/test/list_reversal_app.json`
+  * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/afv1_exampl/test/list_reversal_app.json`
 
 
 * create your own directory and populate it
