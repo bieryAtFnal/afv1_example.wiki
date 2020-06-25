@@ -22,15 +22,18 @@ This page assumes a basic understanding of how processes are constructed within 
 Here are the suggested steps for setting up a work area, in which you can create your new package:
 
 * Choose a computer/cluster to work on that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` (more details on compiling and running code with the App Fwk are provided on the [Compiling and Running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) page)
-  * this CVMFS area is where several necessary dependent software packages are stored, for now
+  * this CVMFS area is where several necessary dependent software packages are stored (for now)
   * I've used lxplus.cern.ch for my work so far
 * Log into that computer/cluster, create a fresh directory to work in, and `cd` into that directory (I'll call this your `WORK_DIR`.)
 * Run the following three commands (these were copied from the [Compiling and Running](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running#if-you-have-access-to-cvmfs-ups-product-areas) page)
   * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
   * `chmod +x quick-start.sh`
   * `./quick-start.sh`
-* Set up the build environment for this software environment by running `source ./setup_build_environment`
-* Build the core packages that the `quick-start.sh` sript installed in your working directory by running `./build_daq_software.sh`
+* Set up the build environment for this software environment by running the following command:
+  * `source ./setup_build_environment`
+* Build the core packages that the `quick-start.sh` sript installed in your working directory by running this command:
+  * `./build_daq_software.sh`
+  * please note that you'll likely see some messages like `nlohmann_json NOT FOUND!`.  This is not a cause for alarm.  The build process automatically downloads and builds the nlohmann::json package for you, after it notices that it wasn't found.
 * If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions later on this page for doing that. [add link]
 
 At this point, you could either check out the example DAQModule package, build it, and run the the example application, or you could start creating your own package.  These instructions will walk you through doing both.
