@@ -50,7 +50,7 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
   * export LD_LIBRARY_PATH=`pwd`/build/afv1_example/src${LD_LIBRARY_PATH:+\:$LD_LIBRARY_PATH}
 * set up the runtime environment setup script by running `source ./setup_runtime_environment`
 * run the example application using the following command:
-  * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/afv1_exampl/test/list_reversal_app.json`
+  * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j build/afv1_example/test/list_reversal_app.json`
 * once the program is running and you see the "Enter a command" prompt, you can type in commands like the following:
   * `configure`
   * `start`
