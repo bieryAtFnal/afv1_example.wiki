@@ -59,20 +59,13 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
   * `quit`
 
 Here are the commands to create your own software packageL
-* create your own directory and populate it
-  * the basic elements of what you need to create are the following:
-    * a top-level CMakeLists.txt file
-    * the C++ header and source files for the "modules" that you want to create
-    * a JSON file that provides the process-level configuration 
-    * [an aside, say 2-4 sentences about DAQModules and Queues]
-* and/or
-* clone the example package and run its example
-  * say a few sentences that describe what is in the example package
-  * describe the commands/transitions that are supported in the example
-  * describe what is printed out when one runs the sample process in the example package
-  * refer to whatever documentation exists on ThreadHelper
-  * refer to the existing DAQModule description pages
-  * describe the choices made in the example modules regarding how to handle queue push/pop timeouts
+* create a new directory underneath `WORK_DIR` (we call this `YOUR_PKG_DIR`)
+* copy the `CMakeLists.txt` file from the example package into `YOUR_PKG_DIR`
+  * edit this CMakeLists.txt file to change the name of the package to your package name
+  * if you know the names of the *DAQModules* that you are going to create, change the `add_library` calls appropriately
+* create a `src` directory underneath `YOUR_PKG_DIR`
+  * copy one of the *DAQModules* from the example package into the `src` directory and modify it as you want
+* etc...
 
 ### Some Additional Details
 
@@ -86,7 +79,6 @@ Here are the commands to create your own software packageL
 
 
 Images to include for the example (I definitely need to fix the size!)
-
 
 [[https://github.com/bieryAtFnal/afv1_example/blob/master/AAA.jpg]]
 
