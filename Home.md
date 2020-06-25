@@ -29,7 +29,7 @@ Here are the suggested steps for setting up a work area, in which you can create
   * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
   * `chmod +x quick-start.sh`
   * `./quick-start.sh`
-* Set up the build environment for this software environment by running `source ./setup_build_environment.sh`
+* Set up the build environment for this software environment by running `source ./setup_build_environment`
 * Build the core packages that the `quick-start.sh` sript installed in your working directory by running `./build_daq_software.sh`
 * If you would like to try running the example application(s) from the core *appfwk* repository, you can do that now.  There are instructions later on this page for doing that. [add link]
 
