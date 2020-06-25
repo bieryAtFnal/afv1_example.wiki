@@ -95,17 +95,6 @@ Here are the commands to create your own software packageL
 * rebuild the software in your work area by running
   * `./build_daq_software.sh`
 
-### Some Additional Details
-
-* Mention the Style Guide
-* Custom Exceptions/ERS Issues
-* Logging and Tracing
-  * describe how to view the two types of messages; include references for additional information on ERS and TRACE
-  * describe how I used the method entry/exit TRACE messages to understand the program flow
-  * describe how I used the do_work TRACE messages to debug my initial mistake in the process configuration file
-* Mention the additional example(s) in the appfwk repo
-
-
 ### Information about the *DAQModules* in the *listrev* example
 
 The idea behind the *listrev* example is to have one *DAQModule* that generates a list of random integers, another *DAQModule* that reverses a copy of the list, and a third *DAQModule* that compares copies of the original and reversed lists to validate that they are equivalent, modulo the reversal.
@@ -154,3 +143,25 @@ Here is a copy of the JSON *process configuration* file (the official copy of th
   }
 }
 ```
+
+To be added:
+* Custom Exceptions/ERS Issues
+* Logging and Tracing
+  * describe how to view the two types of messages; include references for additional information on ERS and TRACE
+  * describe how I used the method entry/exit TRACE messages to understand the program flow
+  * describe how I used the do_work TRACE messages to debug my initial mistake in the process configuration file
+
+### Running the Fanout example in the appfwk repo
+
+In a fresh shell, here are the steps that you would use to run the Fanout example in the appfwk repo **after** you have run `quick-start.sh` and built the software using `build_daq_software.sh`:
+* `cd` to your `WORK_DIR`
+* run the following commands to set up the build and runtime environments:
+  * `source ./setup_build_environment`
+  * `source build/appfwk/scripts/setupForRunning.sh`
+* run the following command to start the example:
+  * `build/appfwk/apps/daq_application -c QueryResponseCommandFacility -j appfwk/test/producer_consumer_dynamic_test.json`
+* enter commands like the following:
+  * `configure`
+  * `start`
+  * `stop`
+  * 'quit`
