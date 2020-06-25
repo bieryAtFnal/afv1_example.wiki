@@ -40,8 +40,8 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
 * run `git clone https://github.com/bieryAtFnal/afv1_example.git`
 * edit the top-level CMakeLists.txt file (in `WORK_DIR`) and add the following line to the bottom of the file
   * `add_subdirectory(afv1_example)`
-* (re)build the software in your work area
-  * `build_daq_software.sh`
+* [if needed] set up the build environment for your work area by running `source ./setup_build_environment`
+* rebuild the software in your work area by running `build_daq_software.sh`
 * create a `setup_runtime_environment.sh` script in your `WORK_DIR` with the following contents:
   * export PATH=/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/scripts:/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/apps:/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/test:$PATH
 export CET_PLUGIN_PATH=/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/src:/afs/cern.ch/work/b/biery/public/dunedaq/24JuneTest/build/appfwk/test${CET_PLUGIN_PATH:+\:$CET_PLUGIN_PATH}
