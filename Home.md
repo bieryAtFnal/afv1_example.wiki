@@ -98,7 +98,7 @@ Here are the commands to create your own software packageL
 
 Images to include for the example (I definitely need to fix the size!)
 
-[[https://github.com/bieryAtFnal/afv1_example/blob/master/AAA.jpg | width=300]]
+<img src="https://github.com/bieryAtFnal/afv1_example/blob/master/AAA.jpg" width="500" />
 
 [[https://github.com/bieryAtFnal/afv1_example/blob/master/BBB.jpg]]
 
