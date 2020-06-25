@@ -64,11 +64,11 @@ Here are the steps for adding the App Fwk Example package to your work area, bui
     * This command pretends to set the values of configurable parameters like the number of integers in each randomly generated list
   * `start` 
     * This command is passed to the three *DAQModules* in a well-specified order (specified in the JSON *process configuration* file).  First, the *validator* is started, then the *reverser*, then the *generator*.  Once the *generator* is started, it begins creating lists of integers and passing them to the other two *DAQModules*.
-    * On the console, you will see ERS LOG messages from each of the *DAQModules* saying that they started (so you can confirm that the start order is correct), and then you will see ERS DEBUG messages that tell you what each of the *DAQModules* are doing as they process the lists of integers.
+    * On the console, you will see ERS LOG messages from each of the *DAQModules* saying that they started (so you can confirm that the start order is correct), and then you will see ERS DEBUG messages that tell you what each of the *DAQModules* is doing as they process the lists of integers.
   * `stop`
     * This command stops the three *DAQModules*, in the reverse order that they were started (like the start order, the stop order is specified in the JSON *process config* file).  
     * You will need to type this command into the console a little blindly, since the ERS DEBUG messages will be printing to the console as the program runs.
-    * After each of the three *DAQModules* have finished, they print an ERS INFO message to the console with a summary of what they accomplished.
+    * After each of the three *DAQModules* has finished, they print an ERS INFO message to the console with a summary of what they accomplished.
   * `unconfigure`
     * This command pretends to tear-down whatever configuration was established in the configure step.
   * `quit`
@@ -100,8 +100,47 @@ Here are the commands to create your own software packageL
 
 The idea behind the *listrev* example is to have one *DAQModule* that generates a list of random integers, another *DAQModule* that reverses a copy of the list, and a third *DAQModule* that compares copies of the original and reversed lists to validate that they are equivalent, modulo the reversal.
 
-This is shown in the following diagrams.  The first one provides a little description of what each of the *DAQModules* are doing, and the second one shows the names that are used to identify them in the *process configuration* JSON file. (This text continues after the images.)
+This is shown in the following diagrams.  The first one provides a little description of what each of the *DAQModules* is doing, and the second one shows the class names of the *DAQModules* and the configured names of the *DAQModules* and the *Queues*, as they are identified in the JSON *process configuration* file.
 
 <img src="https://github.com/bieryAtFnal/afv1_example/blob/master/AAA.jpg" width="500" />
 <img src="https://github.com/bieryAtFnal/afv1_example/blob/master/BBB.jpg" width="500" />
 
+Here is a copy of the JSON *process configuration* file (the official copy of this file in the repo is [here](https://github.com/DUNE-DAQ/listrev/blob/master/test/list_reversal_app.json)).  As you can see, the *Queues* are specified first, then the *DAQModules*, and the *DAQModules* include the configuration of which *Queues* they make use of.
+```
+{
+  "queues": {
+    "primaryDataQueue": {
+      "capacity": 10,
+      "kind": "FollySPSCQueue"
+    },
+    "reversedDataQueue": {
+      "capacity": 10,
+      "kind": "FollySPSCQueue"
+    },
+    "dataCopyQueue": {
+      "capacity": 10,
+      "kind": "FollySPSCQueue"
+    }
+  },
+  "modules": {
+    "generator": {
+      "user_module_type": "RandomDataListGenerator",
+      "outputs": [ "primaryDataQueue", "dataCopyQueue" ]
+    },
+    "reverser": {
+      "user_module_type": "ListReverser",
+      "input": "primaryDataQueue",
+      "output": "reversedDataQueue"
+    },
+    "validator": {
+      "user_module_type": "ReversedListValidator",
+      "reversed_data_input": "reversedDataQueue",
+      "original_data_input": "dataCopyQueue"
+    }
+  },
+  "commands": {
+    "start": [ "validator", "reverser", "generator" ],
+    "stop": [ "generator", "reverser", "validator" ]
+  }
+}
+```
